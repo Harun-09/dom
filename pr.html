@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    /* highlight class style */
+    .highlight {
+        background-color: yellow;
+        border: 2px solid red;
+        padding: 10px;
+    }
+
+
+    /* Define the active class */
+    .active {
+        background-color: lightgreen;
+        border: 2px solid green;
+        padding: 15px;
+    }
+
+    #hoverBox{
+        background-color: aqua;
+        width: 130px;
+    }
+</style>
+
+<body>
+    <h1 id="mainHeading">Anything</h1>
+
+
+
+    <button>Button 1</button>
+    <button>Button 2</button>
+    <button>Button 3</button>
+
+
+
+    <p>This is paragraph one.</p>
+    <p>This is paragraph two.</p>
+
+
+
+
+    <div id="contentBox">Old Content Here</div>
+
+
+
+
+    <ul id="itemList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+
+
+
+    <div id="imageHolder"></div>
+
+
+
+
+    <div id="removeMe">This element will be removed.</div>
+    <button id="removeButton">Remove Element</button>
+
+
+
+    <a id="learnMoreLink" href="https://example.com" target="_blank">Learn More</a>
+
+
+
+
+    <div id="specialBox">This is a special box.</div>
+    <button id="highlightButton">Highlight Box</button>
+
+
+
+    <div id="toggleDiv">This is a toggle box.</div>
+    <button id="toggleButton">Toggle Active Class</button>
+
+
+
+     <button id="alertButton">Click for Alert</button>
+
+  <div id="hoverBox">Hover Over Me</div>
+
+  <input type="text" id="usernameInput" placeholder="Type your name">
+  <div id="displayUsername"></div>
+
+  <button id="scrollTopButton">Scroll to Top</button>
+
+  <pre>
+     
+     create a form which includs 
+     1 name 
+     2 email
+     3 city (dorpdown)
+     4 gender (redio button)
+     5 subject (checkbox)
+     6 comment (textarea)
+     and submit button to submit the form to a new window
+
+
+   </pre>
+
+
+<h2>Registration Form</h2>
+
+  <form action="https://httpbin.org/get" method="GET" target="_blank">
+    
+    <!-- 1. Name -->
+    Name: <input type="text" name="name" required><br><br>
+
+    <!-- 2. Email -->
+    Email: <input type="email" name="email" required><br><br>
+
+    <!-- 3. City -->
+    City:
+    <select name="city" required>
+      <option value="Dhaka">Dhaka</option>
+      <option value="Khulna">Khulna</option>
+      <option value="Barisal">Barisal</option>
+    </select><br><br>
+
+    <!-- 4. Gender -->
+    Gender:
+    <input type="radio" name="gender" value="Male" required> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other<br><br>
+
+    <!-- 5. Subjects -->
+    Subjects:
+    <input type="checkbox" name="subject" value="Math"> Math
+    <input type="checkbox" name="subject" value="English"> English
+    <input type="checkbox" name="subject" value="Science"> Science<br><br>
+
+    <!-- 6. Comment -->
+    Comment:<br>
+    <textarea name="comment" rows="4" cols="40"></textarea><br><br>
+
+    <!-- 7. Submit -->
+    <button type="submit">Submit</button>
+
+  </form>
+
+
+    <script>
+
+
+        //1... Change the text of the heading with id mainHeading to “Welcome to DOM World!”.
+
+
+       document.getElementById("mainHeading").textContent="Welcome to DOM World!"
+
+
+
+
+
+
+
+
+
+
+
+
+        //2... Change the background color of all <button> elements to green.
+
+     
+
+          let buttons=document.querySelectorAll("button");
+
+          buttons.forEach(function(button){
+            button.style.backgroundColor="green"
+          })
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+        //3... Change the font size of the first <p> tag to 20px.
+
+
+       let firstpara=document.querySelector("p");
+
+       firstpara.style.fontSize="20px";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // 4...Replace the content of #contentBox with the bold text: New dynamic content!
+
+
+            let box = document.getElementById("contentBox");
+            box.innerHTML ="<b>New dynamic content!";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //5... Create and append a new <li> with text “New Item” to the list #itemList.  src 
+
+
+        let list = document.getElementById("itemList");
+
+        let newItem = document.createElement("li");
+        newItem.textContent= "New Item";
+
+        list.appendChild(newItem);
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //6... Create and append a new image (<img>) with a placeholder image into #imageHolder.  'https://via.placeholder.com/150'
+
+   
+        let holder=document.getElementById("imageHolder");
+        let img = document.createElement("img");
+
+        img.src = "/img/images.jpeg";
+        img.alt= "Placeholder Image";
+
+        holder.appendChild(img);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //7..... Remove the last <li> element from #itemList.
+
+
+
+            let itemList=document.getElementById("itemList");
+            if (itemList.lastElementChild){
+                itemList.removeChild(itemList.lastElementChild);
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //8... When the #removeButton is clicked, remove the element with id removeMe.
+
+
+        let removebtn = document.getElementById("removeButton");
+
+        removebtn.addEventListener("click", function (){
+            let elementToRemove = document.getElementById("removeMe");
+
+            if(elementToRemove){
+                elementToRemove.remove();
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //9... Change the link of #learnMoreLink to point to www.google.com.
+
+      let link = document.getElementById("learnMoreLink");
+      link.href = "https://www.google.com"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //10.... When the #highlightButton is clicked, add the class highlight to #specialBox.
+
+
+        let button = document.getElementById("highlightButton");
+
+        button.addEventListener("click", function () {
+            document.getElementById("specialBox").classList.add("highlight");
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // 11....On clicking the #toggleButton, toggle the class active on #toggleDiv.
+
+        let togglebtn = document.getElementById("toggleButton");
+
+        togglebtn.addEventListener("click", function () {
+            let toggleDiv = document.getElementById("toggleDiv");
+            toggleDiv.classList.toggle("active")
+        })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //12 Show an alert saying “Button clicked successfully!” when #alertButton is clicked.
+          
+        let alertBtn = document.getElementById("alertButton");
+
+        alertBtn.addEventListener("click", function(){
+            alert("Button clicked successfully!");
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // 13.....Change the background color of #hoverBox to yellow when hovered and reset it when mouse leaves.
+
+
+
+        let hoverBox = document.getElementById("hoverBox");
+
+        hoverBox.addEventListener("mouseenter", function(){
+            hoverBox.style.backgroundColor = "yellow";
+        });
+
+        hoverBox.addEventListener("mouseleave", function(){
+            hoverBox.style.background= "aqua";
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //14 Display the text being typed in #usernameInput live inside #displayUsername.
+
+
+        let inputField= document.getElementById("usernameInput");
+        let displayArea= document.getElementById("displayUsername");
+
+        inputField.addEventListener("input", function(){
+            displayArea.textContent = inputField.value;
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //15..... After 3 seconds, change the page title to "Ready to Start!".
+
+        setTimeout(function(){
+            document.title = "Ready to Start!";
+        }, 3000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //16..... When the #scrollTopButton is clicked, scroll the page to the top.
+
+
+        let scrollbtn= document.getElementById("scrollTopButton");
+        scrollbtn.addEventListener("click", function(){
+            window.scrollTo({top:0,behavior:"smooth"});
+        })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // 17.........       create a form which includs 
+    //  1 name 
+    //  2 email
+    //  3 city (dorpdown)
+    //  4 gender (redio button)
+    //  5 subject (checkbox)
+    //  6 comment (textarea)
+    //  and submit button to submit the form to a new window
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
